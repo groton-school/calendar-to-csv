@@ -1,0 +1,6 @@
+.*
+/eslint.*
+/node_modules/
+/scripts/
+/src/
+/tsconfig.*

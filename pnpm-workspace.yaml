@@ -1,0 +1,11 @@
+ignoredBuiltDependencies:
+  - '@parcel/watcher'
+
+injectWorkspacePackages: false
+
+onlyBuiltDependencies:
+  - gifsicle
+  - jpegtran-bin
+  - optipng-bin
+  - protobufjs
+  - sharp

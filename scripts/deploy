@@ -1,0 +1,113 @@
+#!/usr/bin/env node
+
+import gcloud from '@battis/partly-gcloudy';
+import { confirm } from '@inquirer/prompts';
+import { Colors } from '@qui-cli/colors';
+import { Core } from '@qui-cli/core';
+import { Env } from '@qui-cli/env-1password';
+import { Log } from '@qui-cli/log';
+import * as Plugin from '@qui-cli/plugin';
+
+const config = {
+  force: false,
+  appNameEnvVar: 'APP_NAME'
+};
+
+function configure(proposal = {}) {
+  for (const key in proposal) {
+    if (proposal[key] !== undefined) {
+      config[key] = proposal[key];
+    }
+  }
+}
+
+function options() {
+  return {
+    opt: {
+      name: {
+        description: 'Google Cloud project name',
+        default: config.name
+      },
+      serviceName: {
+        description: 'Google Cloud Run service name',
+        default: config.serviceName
+      },
+      billing: {
+        description: 'Google Cloud billing account ID for this project',
+        default: config.billing
+      },
+      region: {
+        description:
+          'Google Cloud region in which to create App Engine instance',
+        default: config.region
+      },
+      supportEmail: {
+        description: 'Support email address for app OAuth consent screen',
+        default: config.supportEmail
+      },
+      appNameEnvVar: {
+        description: 'Name of environment variable storing the app name',
+        default: config.appNameEnvVar
+      }
+    },
+    flag: {
+      force: {
+        description: `Force run initial setup script (normally skipped if ${Colors.url('.env')} is configured)`,
+        short: 'f',
+        default: config.force
+      }
+    }
+  };
+}
+
+function init({ values }) {
+  configure(values);
+  config.force = config.force || !gcloud.projects.active.getIdentifier();
+}
+
+async function run() {
+  if (config.force) {
+    const { project } = await gcloud.batch.run.initialize({
+      defaultName: 'Calendar to CSV',
+      projectId: process.env.PROJECT,
+      region: process.env.REGION,
+      serviceAccount: process.env.SERVICE_ACCOUNT,
+      secretsAccess: true,
+      ...config
+    });
+    Env.set({ key: config.appNameEnvVar, value: project.name });
+
+    if (
+      false ===
+      (await confirm({
+        message: `Have you configured OAuth for ${Colors.value(project.name)} at ${Colors.url(`https://console.cloud.google.com/auth/overview?project=${project.projectId}`)}?`
+      }))
+
+      // TODO create OAuth 2.0 credentials and upload to secret manager
+      // TODO create session secret and upload to secret manager
+    ) {
+      Log.error(
+        `OAuth must be configured to allow user authentication to Google Calendar.`
+      );
+      process.exit(1);
+    }
+  }
+  await gcloud.batch.run.deployService({
+    ...config,
+    env: true,
+    args: {
+      ...gcloud.batch.run.DEFAULT_ARGS,
+      'allow-unauthenticated': true,
+      // necessary for accessing secrets
+      'set-env-vars': `GOOGLE_CLOUD_PROJECT=${gcloud.projects.active.getIdentifier()},APP_NAME=${process.env[config.appNameEnvVar]}`
+    }
+  });
+}
+
+await Plugin.register({
+  name: 'deploy',
+  options,
+  init,
+  run
+});
+await Core.run();

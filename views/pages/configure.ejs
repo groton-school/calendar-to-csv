@@ -1,0 +1,46 @@
+<%- contentFor('title') %>
+Configure
+<%- contentFor('body') %>
+<div class="container">
+  <h1><%= env.APP_NAME %></h1>
+  <p>Select a calendar and choose a time window to download the calendar data as a CSV file.</p>
+  <form method="get" action="/csv">
+    <div class="form-floating mb-3">
+      <select id="calendarId" name="calendarId" class="form-select">
+        <% for (const calendar of calendars) { %>
+        <option <%= (query.calendarId && query.calendarid === calendar.id) || (!query.calendarId && calendar.primary) ? 'selected' :'' %> value="<%= calendar.id %>"><%= calendar.summary %></option>
+        <% } %>
+      </select>
+      <label for="calendarId" class="form-label">Calendar</label>
+    </div>
+    <div class="row">
+      <div class="col form-floating mb-3">
+        <input
+          id="timeMin"
+          name="timeMin"
+          class="form-control"
+          type="date"
+          value="<%= query.timeMin || new Date(new Date().setMonth(new Date().getMonth()-1)).toISOString().slice(0,10) %>"
+          placeholder="YYY-MM-DD"
+          required
+        />
+        <label for="timeMin" class="form-label">Start Date</label>
+      </div>
+      <div class="col form-floating mb-3">
+        <input
+          id="timeMax"
+          name="timeMax"
+          class="form-control"
+          type="date"
+          value="<%= query.timeMax || new Date().toISOString().slice(0,10) %>"
+          placeholder="YYY-MM-DD"
+          required
+        />
+        <label for="timeMax" class="form-label">End Date</label>
+      </div>
+    </div>
+    <div class="mb-3">
+      <button type="submit" class="btn btn-primary">Download</button>
+    </div>
+  </form>
+</div>

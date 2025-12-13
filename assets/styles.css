@@ -2,3 +2,7 @@
   /* fix for default incorrect offset */
   left: 12px;
 }
+
+.container {
+  max-width: 7in;
+}

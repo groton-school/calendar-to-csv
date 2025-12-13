@@ -1,7 +1,7 @@
 {
   "name": "@groton/calendar-to-csv",
-  "version": "0.0.0",
-  "description": "Export Google Calendar events (matching a pattern) as a CSV file",
+  "version": "0.0.1",
+  "description": "Export Google Calendar events as a CSV file",
   "license": "GPL-3.0",
   "author": {
     "name": "Seth Battis",

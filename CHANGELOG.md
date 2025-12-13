@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.0.4](https://github.com/groton-school/calendar-to-csv/compare/v0.0.3...v0.0.4) (2025-12-13)
+
+
+### Bug Fixes
+
+* export recurring events as single instances ([017ae43](https://github.com/groton-school/calendar-to-csv/commit/017ae435e6851e01ddbbf01a2bfe9d76bdb1119e))
+
 ## [0.0.3](https://github.com/groton-school/calendar-to-csv/compare/v0.0.2...v0.0.3) (2025-12-13)
 
 

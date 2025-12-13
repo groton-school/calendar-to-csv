@@ -16,7 +16,11 @@
     "deploy:build": "run-s build",
     "deploy:deploy": "source .env; ./scripts/deploy -v --serviceAccountToken \"$(op item get --account $OP_ACCOUNT --reveal --fields credential $OP_TOKEN)\"",
     "gcp-build": "echo \"Pre-compiled TypeScript\"",
-    "start": "node ./build/index.js"
+    "start": "node ./build/index.js",
+    "release": "run-s release:*",
+    "release:build": "run-s build",
+    "release:changelog": "commit-and-tag-version",
+    "release:git": "git push --follow-tags; git checkout main; git merge dev; git push; git checkout dev"
   },
   "dependencies": {
     "@google-cloud/secret-manager": "^6.1.1",
@@ -49,6 +53,7 @@
     "@types/express-ejs-layouts": "^2.5.4",
     "@types/express-session": "^1.18.2",
     "@types/node": "^25.0.1",
+    "commit-and-tag-version": "^12.6.1",
     "del-cli": "^7.0.0",
     "google-auth-library": "^10.5.0",
     "googleapis-common": "^8.0.1",

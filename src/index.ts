@@ -51,7 +51,10 @@ app.get('/csv', async (req, res) => {
   if (await client.isAuthorized()) {
     const calendar = new Google.Calendar(client);
     const { summary } = await calendar.getCalendar(req.query);
-    const events = await calendar.listEvents(req.query);
+    const events = await calendar.listEvents({
+      singleEvents: true,
+      ...req.query
+    });
     res.setHeader(
       'content-disposition',
       `attachment; filename="${summary} ${req.query.timeMin} - ${req.query.timeMax}.csv"`

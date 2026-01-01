@@ -41,7 +41,7 @@
     "@inquirer/prompts": "^8.0.2",
     "@qui-cli/colors": "^3.1.0",
     "@qui-cli/core": "^5.0.0",
-    "@qui-cli/env-1password": "^1.0.5",
+    "@qui-cli/env-1password": "^1.2.4",
     "@qui-cli/log": "^4.0.1",
     "@qui-cli/plugin": "^4.0.0",
     "@qui-cli/shell": "^3.0.3",

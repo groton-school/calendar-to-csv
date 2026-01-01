@@ -37,7 +37,7 @@
     "@battis/descriptive-types": "^0.2.6",
     "@battis/eslint-config": "^2.0.7",
     "@battis/partly-gcloudy": "^3.1.0",
-    "@battis/prettier-config": "^1.7.1",
+    "@battis/prettier-config": "^1.7.3",
     "@inquirer/prompts": "^8.0.2",
     "@qui-cli/colors": "^3.1.0",
     "@qui-cli/core": "^5.0.0",

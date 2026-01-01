@@ -44,7 +44,7 @@
     "@qui-cli/env-1password": "^1.0.5",
     "@qui-cli/log": "^4.0.1",
     "@qui-cli/plugin": "^4.0.0",
-    "@qui-cli/shell": "^3.0.3",
+    "@qui-cli/shell": "^3.1.0",
     "@qui-cli/validators": "^3.0.2",
     "@tsconfig/node22": "^22.0.5",
     "@types/cookie-parser": "^1.4.10",

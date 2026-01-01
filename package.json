@@ -39,7 +39,7 @@
     "@battis/partly-gcloudy": "^3.1.0",
     "@battis/prettier-config": "^1.7.1",
     "@inquirer/prompts": "^8.0.2",
-    "@qui-cli/colors": "^3.1.0",
+    "@qui-cli/colors": "^3.2.0",
     "@qui-cli/core": "^5.0.0",
     "@qui-cli/env-1password": "^1.0.5",
     "@qui-cli/log": "^4.0.1",
